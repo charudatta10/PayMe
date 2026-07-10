@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chaito — Let your supporters buy you a chai</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{
+    --cream:#F7F3E9;
+    --card:#FFFDF8;
+    --tea:#2F6B4F;
+    --tea-dark:#1F4A36;
+    --tea-light:#E4F0E6;
+    --spice:#D98E3B;
+    --spice-dark:#B96F22;
+    --ink:#20291F;
+    --ink-soft:#5B6459;
+    --line:#DCD4C0;
+    --radius:20px;
+    --shadow: 0 20px 45px -25px rgba(31,74,54,0.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 15% 0%, rgba(217,142,59,0.10), transparent 45%),
+      radial-gradient(circle at 90% 15%, rgba(47,107,79,0.12), transparent 40%),
+      var(--cream);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:56px 20px 80px;
+  }
+  .view{ width:100%; max-width:520px; }
+  .hidden{ display:none !important; }
+
+  /* ---------- Header / brand ---------- */
+  .brand{ text-align:center; margin-bottom:38px; }
+  .brand-mark{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-weight:900; font-size:2.6rem;
+    color:var(--tea-dark); letter-spacing:-0.02em;
+  }
+  .brand-mark .cup{ position:relative; width:38px; height:34px; display:inline-block; }
+  .brand-mark .cup svg{ width:100%; height:100%; }
+  .steam{
+    transform-origin:bottom center;
+    animation: rise 2.6s ease-in-out infinite;
+    opacity:0.85;
+  }
+  .steam.s2{ animation-delay:0.5s; }
+  .steam.s3{ animation-delay:1s; }
+  @keyframes rise{
+    0%{ transform:translateY(0) scaleY(1); opacity:0; }
+    30%{ opacity:0.8; }
+    100%{ transform:translateY(-14px) scaleY(1.15); opacity:0; }
+  }
+  .tagline{
+    margin-top:8px; color:var(--ink-soft); font-size:1.02rem; font-weight:500;
+  }
+
+  /* ---------- Cards ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:34px 30px;
+  }
+  .eyebrow{
+    font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--spice-dark); font-weight:700; margin-bottom:10px;
+  }
+  .intro{ color:var(--ink-soft); line-height:1.55; margin:0 0 26px; font-size:0.97rem; }
+
+  .field{ margin-bottom:20px; }
+  .field label{
+    display:block; font-size:0.82rem; font-weight:700; letter-spacing:0.03em;
+    color:var(--tea-dark); margin-bottom:7px; text-transform:uppercase;
+  }
+  .field input{
+    width:100%; padding:13px 14px; border-radius:12px;
+    border:1.5px solid var(--line); background:#FEFEFB;
+    font-family:'Inter', sans-serif; font-size:1rem; color:var(--ink);
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .field input:focus{
+    outline:none; border-color:var(--tea);
+    box-shadow:0 0 0 4px rgba(47,107,79,0.12);
+  }
+  .hint{ font-size:0.8rem; color:var(--ink-soft); margin-top:6px; }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; padding:14px 18px; border:none; border-radius:12px;
+    font-family:'Inter', sans-serif; font-weight:700; font-size:1rem;
+    cursor:pointer; transition:transform .12s ease, box-shadow .12s ease, background .15s ease;
+    text-decoration:none;
+  }
+  .btn:active{ transform:translateY(1px); }
+  .btn-primary{ background:var(--tea); color:#fff; box-shadow:0 12px 24px -12px rgba(47,107,79,0.55); }
+  .btn-primary:hover{ background:var(--tea-dark); }
+  .btn-accent{ background:var(--spice); color:#fff; box-shadow:0 12px 24px -12px rgba(217,142,59,0.55); }
+  .btn-accent:hover{ background:var(--spice-dark); }
+  .btn-ghost{ background:transparent; color:var(--tea-dark); border:1.5px solid var(--line); box-shadow:none; }
+  .btn-ghost:hover{ border-color:var(--tea); background:var(--tea-light); }
+
+  /* ---------- Benefits ---------- */
+  .benefits{ margin-top:34px; padding:0 6px; }
+  .benefits h2{
+    font-family:'Fraunces', serif; font-size:1.3rem; font-weight:700;
+    color:var(--tea-dark); margin:0 0 14px;
+  }
+  .benefits ul{ list-style:none; margin:0; padding:0; display:grid; gap:11px; }
+  .benefits li{
+    display:flex; align-items:flex-start; gap:10px; color:var(--ink-soft);
+    font-size:0.95rem; line-height:1.4;
+  }
+  .benefits li::before{
+    content:"☕"; flex:none; font-size:0.85rem; margin-top:1px;
+  }
+
+  .footer-block{
+    margin-top:36px; text-align:center; padding:26px 22px;
+    background:var(--tea-light); border-radius:var(--radius);
+    border:1px solid rgba(47,107,79,0.18);
+  }
+  .footer-block p{ margin:0 0 16px; color:var(--tea-dark); font-size:0.95rem; line-height:1.5; }
+
+  /* ---------- Support page ---------- */
+  .support-head{ text-align:center; margin-bottom:30px; }
+  .support-head h1{
+    font-family:'Fraunces', serif; font-weight:800; font-size:2.1rem;
+    color:var(--tea-dark); margin:0 0 6px; letter-spacing:-0.01em;
+  }
+  .support-head .upi-line{ color:var(--ink-soft); font-size:0.92rem; }
+  .support-head .upi-line code{
+    background:var(--tea-light); padding:2px 8px; border-radius:6px; color:var(--tea-dark); font-weight:600;
+  }
+
+  .qr-frame{
+    border:1.5px dashed var(--line); border-radius:16px;
+    padding:22px; display:flex; flex-direction:column; align-items:center; gap:14px;
+    background:#FEFEFB; margin-bottom:26px;
+  }
+  .qr-container{ width:200px; height:200px; display:flex; align-items:center; justify-content:center; }
+  .qr-container img, .qr-container canvas{ border-radius:8px; }
+  .qr-placeholder{
+    width:200px; height:200px; border-radius:8px; background:var(--tea-light);
+    display:flex; align-items:center; justify-content:center; font-size:2.4rem;
+  }
+  .qr-status{ font-size:0.9rem; color:var(--ink-soft); font-weight:500; text-align:center; }
+  .qr-animate{ animation:pop .5s ease; }
+  @keyframes pop{ 0%{ transform:scale(.85); opacity:.3; } 60%{ transform:scale(1.04); } 100%{ transform:scale(1); opacity:1; } }
+
+  .amount-row{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .amount-row input{ flex:1; }
+  .quick-amounts{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:20px; }
+  .quick-amounts button{
+    padding:10px 6px; border-radius:10px; border:1.5px solid var(--line);
+    background:#FEFEFB; color:var(--tea-dark); font-weight:700; cursor:pointer;
+    font-family:'Inter', sans-serif; font-size:0.92rem; transition:all .12s ease;
+  }
+  .quick-amounts button:hover{ border-color:var(--spice); background:#FFF7EC; }
+  .quick-amounts button.active{ background:var(--tea); border-color:var(--tea); color:#fff; }
+
+  .action-stack{ display:grid; gap:12px; margin-top:6px; }
+  .support-note{ text-align:center; color:var(--ink-soft); font-size:0.9rem; margin:18px 0 0; }
+
+  .back-link{
+    display:block; text-align:center; margin-top:28px; color:var(--ink-soft);
+    font-size:0.88rem; text-decoration:none;
+  }
+  .back-link:hover{ color:var(--tea-dark); text-decoration:underline; }
+
+  @media (max-width:480px){
+    .card{ padding:26px 20px; }
+    .brand-mark{ font-size:2.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ================= HOME / CREATE VIEW ================= -->
+  <section id="homeView" class="view">
+    <div class="brand">
+      <span class="brand-mark">
+        Chaito
+        <span class="cup">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path class="steam s1" d="M14 6 Q12 10 15 13" stroke="#D98E3B" stroke-width="2" stroke-linecap="round"/>
+            <path class="steam s2" d="M20 4 Q18 9 21 12" stroke="#D98E3B" stroke-width="2" stroke-linecap="round"/>
+            <path class="steam s3" d="M26 6 Q24 10 27 13" stroke="#D98E3B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M7 16h20l-2 14a4 4 0 0 1-4 3.5H13a4 4 0 0 1-4-3.5L7 16Z" fill="#2F6B4F"/>
+            <path d="M27 18h3a4 4 0 0 1 0 8h-2" stroke="#2F6B4F" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </span>
+      <p class="tagline">Let your supporters buy you a chai</p>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Set up your page</div>
+      <p class="intro">Enter your name and UPI ID to create your personalized donation page. Share it with your fans and start receiving support today.</p>
+
+      <form id="donationForm">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" placeholder="e.g. Priya Sharma" required>
+        </div>
+        <div class="field">
+          <label for="upi">Your UPI ID</label>
+          <input type="text" id="upi" name="upi" placeholder="e.g. yourname@upi" required>
+          <p class="hint">Your UPI ID should be in the format username@bank</p>
+        </div>
+        <button type="submit" class="btn btn-primary">Create my chai page</button>
+      </form>
+    </div>
+
+    <div class="benefits">
+      <h2>Why Chaito?</h2>
+      <ul>
+        <li>Set up your donation page in seconds</li>
+        <li>Receive payments directly via UPI</li>
+        <li>Share your unique link with your audience</li>
+        <li>No fees, keep 100% of your support</li>
+      </ul>
+    </div>
+
+    <div class="footer-block">
+      <p>Love Chaito? Buy us a chai to keep this platform running for creators everywhere.</p>
+      <a href="#" id="buyUsChaiLink" class="btn btn-accent" style="width:auto; padding:12px 26px; display:inline-flex;">Buy us a chai</a>
+    </div>
+  </section>
+
+  <!-- ================= SUPPORT VIEW ================= -->
+  <section id="supportView" class="view hidden">
+    <div class="support-head">
+      <h1>Support <span id="fname">Creator</span></h1>
+      <p class="upi-line">UPI: <code id="displayUPI">N/A</code></p>
+    </div>
+
+    <div class="card">
+      <div class="qr-frame">
+        <div class="qr-container" id="qrcode">
+          <div class="qr-placeholder">☕</div>
+        </div>
+        <p class="qr-status" id="upiText">Enter an amount to brew a QR</p>
+      </div>
+
+      <div class="amount-row">
+        <input type="number" min="1" max="2000" id="famount" placeholder="Enter ₹ amount">
+      </div>
+
+      <div class="quick-amounts">
+        <button type="button" data-amt="20">₹20</button>
+        <button type="button" data-amt="50">₹50</button>
+        <button type="button" data-amt="100">₹100</button>
+        <button type="button" data-amt="200">₹200</button>
+      </div>
+
+      <div class="action-stack">
+        <button class="btn btn-primary" id="generateBtn">Generate QR</button>
+        <a id="whatsappLink" href="#" target="_blank" rel="noopener" class="btn btn-accent">Share on WhatsApp</a>
+      </div>
+
+      <p class="support-note">Every sip fuels <span id="fname2">this creator</span>'s creativity.</p>
+    </div>
+
+    <a href="#" id="backLink" class="back-link">← Create your Chaito page</a>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  const OWNER_UPI = "8275381582@upi";
+  const OWNER_NAME = "Chaito";
+
+  const homeView = document.getElementById('homeView');
+  const supportView = document.getElementById('supportView');
+
+  function getParams(){
+    return new URLSearchParams(window.location.search);
+  }
+
+  function showSupport(name, upi){
+    homeView.classList.add('hidden');
+    supportView.classList.remove('hidden');
+    document.getElementById('fname').textContent = name;
+    document.getElementById('fname2').textContent = name;
+    document.getElementById('displayUPI').textContent = upi;
+    document.title = `Support ${name} — Chaito`;
+    resetQr();
+  }
+
+  function showHome(){
+    supportView.classList.add('hidden');
+    homeView.classList.remove('hidden');
+    document.title = 'Chaito — Let your supporters buy you a chai';
+  }
+
+  function resetQr(){
+    document.getElementById('qrcode').innerHTML = '<div class="qr-placeholder">☕</div>';
+    document.getElementById('upiText').textContent = 'Enter an amount to brew a QR';
+    document.getElementById('famount').value = '';
+    document.querySelectorAll('.quick-amounts button').forEach(b => b.classList.remove('active'));
+  }
+
+  function currentUpi(){
+    return getParams().get('upi') || OWNER_UPI;
+  }
+  function currentName(){
+    return getParams().get('name') || OWNER_NAME;
+  }
+
+  function generateQR(){
+    const upi = currentUpi();
+    const name = currentName();
+    const amount = document.getElementById('famount').value;
+    const statusEl = document.getElementById('upiText');
+
+    if (!amount){
+      statusEl.textContent = 'Please enter an amount!';
+      return;
+    }
+    if (amount > 2000){
+      statusEl.textContent = 'Max ₹2000 allowed!';
+      return;
+    }
+
+    const encodedName = encodeURIComponent(name);
+    const upiLink = `upi://pay?pa=${upi}&pn=${encodedName}&am=${amount}&cu=INR`;
+
+    const qrEl = document.getElementById('qrcode');
+    qrEl.innerHTML = '';
+    new QRCode(qrEl, { text: upiLink, width: 200, height: 200 });
+
+    statusEl.textContent = `Scan to send ₹${amount}`;
+    qrEl.classList.add('qr-animate');
+    setTimeout(() => qrEl.classList.remove('qr-animate'), 500);
+
+    const pageUrl = window.location.href;
+    const whatsappMessage = `Support ${name} with ₹${amount} on Chaito! ${pageUrl}`;
+    document.getElementById('whatsappLink').href = `https://wa.me/?text=${encodeURIComponent(whatsappMessage)}`;
+  }
+
+  document.getElementById('generateBtn').addEventListener('click', generateQR);
+
+  document.querySelectorAll('.quick-amounts button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.quick-amounts button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('famount').value = btn.dataset.amt;
+      generateQR();
+    });
+  });
+
+  document.getElementById('donationForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const upi = document.getElementById('upi').value.trim();
+    if (!name || !upi) return;
+    const params = new URLSearchParams({ name, upi });
+    history.pushState({}, '', `${window.location.pathname}?${params.toString()}`);
+    showSupport(name, upi);
+  });
+
+  document.getElementById('backLink').addEventListener('click', function(e){
+    e.preventDefault();
+    history.pushState({}, '', window.location.pathname);
+    showHome();
+  });
+
+  document.getElementById('buyUsChaiLink').addEventListener('click', function(e){
+    e.preventDefault();
+    const params = new URLSearchParams({ name: OWNER_NAME, upi: OWNER_UPI });
+    history.pushState({}, '', `${window.location.pathname}?${params.toString()}`);
+    showSupport(OWNER_NAME, OWNER_UPI);
+  });
+
+  window.addEventListener('popstate', init);
+
+  function init(){
+    const params = getParams();
+    if (params.get('upi')){
+      showSupport(params.get('name') || 'Creator', params.get('upi'));
+    } else {
+      showHome();
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

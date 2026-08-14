@@ -1,5 +1,10 @@
 # 💸 PayMe
 
+<p align="center">
+  <img src="assets/cover.png" alt="PayMe" width="800"/>
+</p>
+
+
 > A simple, beautiful, and privacy-friendly way to accept UPI payments and donations.
 
 <p align="center">

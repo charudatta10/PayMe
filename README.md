@@ -9,11 +9,11 @@
 
 <p align="center">
 
-[![GitHub Pages](https://img.shields.io/badge/Live-Demo-blue?style=for-the-badge)](https://chaito10.github.io/PayMe/)
+[![GitHub Pages](https://img.shields.io/badge/Live-Demo-blue?style=for-the-badge)](https://charudatta10.github.io/PayMe/)
 [![License](https://img.shields.io/github/license/chaito10/PayMe?style=for-the-badge)](LICENSE)
-[![Version](https://img.shields.io/github/v/release/chaito10/PayMe?style=for-the-badge)](https://github.com/chaito10/PayMe/releases)
-[![GitHub Stars](https://img.shields.io/github/stars/chaito10/PayMe?style=for-the-badge)](https://github.com/chaito10/PayMe/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/chaito10/PayMe?style=for-the-badge)](https://github.com/chaito10/PayMe/network)
+[![Version](https://img.shields.io/github/v/release/chaito10/PayMe?style=for-the-badge)](https://charudatta10.github.io/PayMe/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/chaito10/PayMe?style=for-the-badge)](https://charudatta10.github.io/PayMe/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/chaito10/PayMe?style=for-the-badge)](https://charudatta10.github.io/PayMe/network)
 
 </p>
 
@@ -57,7 +57,7 @@ Everything runs completely in the browser—no backend required.
 
 ## 🌍 Live Demo
 
-👉 **https://chaito10.github.io/PayMe/**
+👉 **https://charudatta10.github.io/PayMe/**
 
 ---
 
@@ -91,7 +91,7 @@ The application generates:
 ## 🔗 Example
 
 ```
-https://chaito10.github.io/PayMe/
+https://charudatta10.github.io/PayMe
     ?name=Charudatta%20G%20Korde
     &upi=c10kotak@ybl
 ```
@@ -103,7 +103,7 @@ https://chaito10.github.io/PayMe/
 Clone the repository:
 
 ```bash
-git clone https://github.com/chaito10/PayMe.git
+git clone charudatta10.github.io/PayMe.git
 ```
 
 Open the folder:

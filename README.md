@@ -91,7 +91,7 @@ The application generates:
 ## 🔗 Example
 
 ```
-https://charudatta10.github.io/PayMe
+https://charudatta10.github.io/PayMe/
     ?name=Charudatta%20G%20Korde
     &upi=c10kotak@ybl
 ```
@@ -248,7 +248,7 @@ c10kotak@ybl
 
 Or use the hosted PayMe page:
 
-**https://chaito10.github.io/PayMe/?name=Charudatta+G+Korde&upi=c10kotak@ybl**
+**https://charudatta10.github.io/PayMe/?name=Charudatta+G+Korde&upi=c10kotak@ybl**
 
 ---
 
